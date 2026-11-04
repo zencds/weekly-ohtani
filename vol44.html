@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Ohtani — 頂点に立ったのは、止めたチームだった</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --navy: #0f172a;
+  --accent: #1e3a8a;
+  --accent-light: #3b5bc7;
+  --bg: #ffffff;
+  --bg-off: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #94a3b8;
+  --border: #e2e8f0;
+  --shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.22);
+  --red: #b3392c;
+  --red-light: #d3543f;
+  --red-wash: #fdf1ef;
+  --bg-data: #eef1f8;
+  --win: #1e6b4f;
+  --win-wash: #eaf6f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy: #e6e9f0;
+    --accent: #7b9aff;
+    --accent-light: #a9bdff;
+    --bg: #0b1120;
+    --bg-off: #131b2e;
+    --text: #e6e9f0;
+    --text-muted: #a3adc2;
+    --text-faint: #6b7488;
+    --border: #253046;
+    --shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5);
+    --red: #ff8066;
+    --red-light: #ff9c85;
+    --red-wash: #2a1712;
+    --bg-data: #101a30;
+    --win: #55c793;
+    --win-wash: #0f2419;
+  }
+}
+
+:root[data-theme="dark"] {
+  --navy: #e6e9f0;
+  --accent: #7b9aff;
+  --accent-light: #a9bdff;
+  --bg: #0b1120;
+  --bg-off: #131b2e;
+  --text: #e6e9f0;
+  --text-muted: #a3adc2;
+  --text-faint: #6b7488;
+  --border: #253046;
+  --shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5);
+  --red: #ff8066;
+  --red-light: #ff9c85;
+  --red-wash: #2a1712;
+  --bg-data: #101a30;
+  --win: #55c793;
+  --win-wash: #0f2419;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.serif-en { font-family: "Playfair Display", "Noto Serif JP", serif; }
+.util {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px 120px; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.nav-brand {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--navy);
+}
+.nav-links { display: flex; gap: 28px; }
+.nav-link {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-link:hover { color: var(--accent); }
+
+.masthead { max-width: 760px; margin: 0 0 40px; }
+.kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.headline {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.4;
+  color: var(--navy);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.dek {
+  font-size: 17px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin: 0 0 18px;
+}
+.masthead-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  letter-spacing: 0.03em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 56px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+article { font-size: 17px; }
+article p { margin: 0 0 28px; }
+.lede { font-size: 19px; }
+.lede::first-letter {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--accent);
+  float: left;
+  line-height: 0.85;
+  padding: 0.05em 0.08em 0 0;
+}
+.pull {
+  margin: 40px 0;
+  padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--accent);
+  font-family: "Noto Serif JP", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--navy);
+}
+.divider { width: 36px; height: 2px; background: var(--accent); margin: 44px 0; }
+.stat-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.stat-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+aside { position: sticky; top: 32px; }
+.aside-block {
+  background: var(--bg-off);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 24px 24px 6px;
+  margin-bottom: 24px;
+}
+.aside-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+.aside-lede {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  margin: 0 0 18px;
+}
+.summary-lane-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 20px 0 12px;
+}
+.summary-lane-label:first-of-type { margin-top: 0; }
+.summary-item { position: relative; padding: 14px 0; border-top: 1px solid var(--border); }
+.aside-block .summary-item:first-of-type { border-top: none; padding-top: 0; }
+.summary-headline {
+  display: block;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--navy);
+  text-decoration: none;
+  margin-bottom: 5px;
+}
+.summary-headline::after { content: ""; position: absolute; inset: 0; }
+.summary-headline:hover { color: var(--accent); }
+.summary-text {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 5px;
+}
+.summary-source {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.notes-block {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 22px 20px;
+}
+.notes-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+.notes-block ol {
+  margin: 0;
+  padding-left: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+.notes-block li { margin-bottom: 8px; }
+.notes-block a { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.notes-block a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+.footer-module {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.fm-section-head { margin: 0 0 22px; }
+.fm-kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 8px;
+}
+.fm-title { font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 21px; color: var(--navy); margin: 0; }
+.fm-block { margin-bottom: 56px; }
+.fm-block:last-child { margin-bottom: 0; }
+
+.game-strip { display: flex; flex-wrap: wrap; gap: 12px; }
+.game-card { background: var(--bg-data); border: 1px solid var(--border); border-radius: 10px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; flex: 1 1 160px; max-width: 200px; }
+.game-card .gc-date { font-family: "Playfair Display", serif; font-weight: 700; font-size: 17px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.game-card .gc-opp { font-size: 12px; color: var(--text-muted); min-height: 32px; }
+.game-card .gc-score { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 5px; }
+.gc-score.win { color: var(--win); background: var(--win-wash); }
+.gc-score.loss { color: var(--red); background: var(--red-wash); }
+.gc-score.pending { color: var(--text-faint); background: var(--bg-off); }
+.game-card .gc-status { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+.gc-status.played { color: var(--accent); }
+.gc-status.rest { color: var(--text-faint); }
+.gc-status.il { color: var(--red); }
+.game-card .gc-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+
+.week-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 700px) { .week-stat-grid { grid-template-columns: 1fr; } }
+.week-card { background: var(--red-wash); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 10px; padding: 22px 24px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; }
+.week-card.is-muted { background: var(--bg-off); border-left-color: var(--border); }
+.week-card .wc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--red); margin-bottom: 4px; }
+.week-card.is-muted .wc-label { color: var(--text-faint); }
+.week-card .wc-hero { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 14px; }
+.week-card .wc-hero-num { font-family: "Playfair Display", serif; font-weight: 800; font-size: 40px; color: var(--red); line-height: 1; }
+.week-card.is-muted .wc-hero-num { color: var(--text-faint); font-size: 22px; }
+.week-card .wc-hero-cap { font-size: 12.5px; color: var(--text-muted); }
+.week-card .wc-line { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+.week-card .wc-item { display: flex; align-items: baseline; gap: 5px; }
+.week-card .wc-item .n { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; color: var(--navy); }
+.week-card .wc-item .l { font-size: 11px; color: var(--text-faint); }
+.week-card .wc-empty-note { font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-top: 4px; }
+
+.season-table-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+@media (max-width: 700px) { .season-table-wrap { grid-template-columns: 1fr; } }
+.season-col { padding: 22px 24px; }
+.season-col + .season-col { border-left: 1px solid var(--border); }
+@media (max-width: 700px) { .season-col + .season-col { border-left: none; border-top: 1px solid var(--border); } }
+.season-col .sc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+.season-table { width: 100%; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; }
+.season-table tr { border-top: 1px solid var(--border); }
+.season-table tr:first-child { border-top: none; }
+.season-table td { padding: 8px 0; font-size: 13.5px; }
+.season-table td.st-label { color: var(--text-muted); }
+.season-table td.st-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy); }
+.season-footnote { grid-column: 1 / -1; padding: 14px 24px; border-top: 1px solid var(--border); background: var(--bg-off); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 12px; color: var(--text-faint); line-height: 1.7; }
+@media (max-width: 700px) { .season-footnote { grid-column: auto; } }
+
+.column-block { background: var(--bg-off); border: 1px solid var(--border); border-left: 3px solid var(--navy); border-radius: 10px; padding: 28px 28px 26px; }
+.column-block .cb-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--navy);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; margin-bottom: 16px;
+}
+.column-block h3 { font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 19px; color: var(--navy); margin: 0 0 14px; line-height: 1.6; }
+.column-block p { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 14.5px; color: var(--text); line-height: 1.85; margin: 0 0 14px; }
+.column-block p:last-child { margin-bottom: 0; }
+.column-block .cb-quote { color: var(--text-muted); }
+.column-block .cb-quote b { color: var(--navy); }
+.stat-chip {
+  display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 7px; margin: 0 1px;
+  font-size: 13.5px; font-weight: 700; color: var(--accent);
+}
+
+footer {
+  margin-top: 64px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  color: var(--text-faint);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+footer a { color: var(--text-faint); }
+footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="nav">
+    <a class="nav-brand" href="/">Weekly Ohtani</a>
+    <div class="nav-links">
+      <a class="nav-link util" href="/stats.html">成績</a>
+      <a class="nav-link util" href="/glossary.html">用語ガイド</a>
+      <a class="nav-link util" href="/archive.html">バックナンバー</a>
+    </div>
+  </div>
+
+
+  <div class="masthead">
+    <div class="kicker">VOL.44 — 2026年10月26日–11月1日</div>
+    <h1 class="headline">頂点に立ったのは、止めたチームだった</h1>
+    <p class="dek">ドジャースを4連勝で退けたブルワーズが、10月28日、球団58年目で初めて世界一になった。大谷が敗退の夜に語った「ボタンのかけ違い」の相手は、そのまま最後まで勝ち続けた。それでも3日後、米大手5社の来季の優勝予想で1番人気はドジャースだった。</p>
+    <div class="masthead-meta util">10/28 ブルワーズ初の世界一・同日 選手間投票はクロウアームストロング・10/30 優勝パレード・10/31 来季オッズ1位はドジャース</div>
+  </div>
+
+  <div class="layout">
+
+    <article>
+    <p class="lede">4対1。10月28日の夜、トロピカーナ・フィールドでレイズを破り、ミルウォーキー・ブルワーズはワールドシリーズを4勝1敗で制した。1969年にシアトル・パイロッツとして生まれた球団の、58年目で初めての世界一だった(AP)。</p>
+
+    <p>第5戦の先発はジェイコブ・ミジオロウスキーだった。APによれば、5回2/3を2安打無失点。最速103マイルを投げ、右ふくらはぎがつって降板した。6回にウィリアム・コントレラスの適時二塁打などで4点目を取り、最後の2イニングはトレバー・メギルが締めた。シリーズMVPには、そのコントレラスが選ばれた。</p>
+
+    <p>この週は、ブルワーズの側から見れば三つの試合でできていた。10月26日の第3戦は、5回に8点を取って10対1。27日の第4戦はレイズが延長12回、4対3でサヨナラ勝ちした。そして28日。APは、新人のクーパー・プラットがシリーズ記録の6打席連続安打を、ジャクソン・チョウリオが5試合制のシリーズで最多の11安打を記録したと伝えている。</p>
+
+    <p>レギュラーシーズンはメジャー最多の103勝。ポストシーズンは11勝2敗で、そのうち7試合が逆転勝ちだった(AP)。ドジャースとの4試合には、一つも負けていない。</p>
+
+    <div class="divider"></div>
+
+    <p>2週間前の10月15日、ドジャー・スタジアム。ナ・リーグ優勝決定シリーズ第4戦の2回、大谷翔平は3ランを打った。スポーツ報知によれば、116打席ぶりの本塁打だった。試合はブルワーズが6回に逆転し、6対4で終わった。前の年、同じシリーズでドジャースに4連敗していたブルワーズが、今度は4連勝で返した。報知はこれを、史上初の「スイープ返し」と書いた。</p>
+
+    <p>その夜、ブルワーズにあってドジャースになかったものは何かと聞かれ、大谷は一つに絞らなかった。「これ一つということはもちろんないですかね」。勝敗を分けたのは小さな場面の積み重ねで、それを「ボタンのかけ違い」と呼んだ。相手については、走攻守の「バランスのいい素晴らしいチーム」と言った(スポーツ報知)。</p>
+
+    <p class="pull">「ボタンのかけ違い」</p>
+
+    <p>ワールドシリーズの5試合は、その言葉をなぞるように進んだ。打線ではチョウリオとプラットが打ち、捕手のコントレラスがMVPになった。先発のミジオロウスキーが試合をつくり、終盤はブルペンが逃げ切った。誰か一人が勝たせたシリーズではなかった。</p>
+
+    <p>10月30日、ミルウォーキーで優勝パレードがあった。日本経済新聞によれば、市は公立学校を臨時休校にし、警察当局は75万人以上が集まったと推定した。トロフィーを載せたバスには、ミジオロウスキーの姿もあった。</p>
+
+    <div class="divider"></div>
+
+    <p>翌31日、中日スポーツは別の数字を伝えた。米国の大手スポーツブック5社が出した2027年のワールドシリーズ優勝オッズで、5社そろってドジャースが1番人気だった。平均は3.99倍で、1番人気は8年連続になる。ブルワーズは平均6.7倍で2番手だった。</p>
+
+    <p>同じ記事は、米メディアのFansidedの論評も紹介している。ドジャースを4連勝で退けたばかりの王者に対して、それは「随分と敬意を欠いた評価」だ、と。日本の見出しは「負けてもやっぱり」とドジャースの側から書き、米国の論評は王者の側から書いた。同じオッズ表を、日米で反対の側から読んでいる。</p>
+
+    <p>オッズを支えるものの一つは、この冬の動きだ。ワールドシリーズが終わり、フリーエージェントの市場が開いた。ESPNによれば、ドジャースがトレード期限に獲得したタリク・スクバルもFAになった。ESPNのジェフ・パッサン記者は、12月1日の労使協定の期限より前に契約が決まると見ている。</p>
+
+    <p>大谷は、医師の指示どおり休んでいる。この週、彼が公の場で話したという報道は見当たらなかった。止めたチームが頂点に立ち、市場はそれでも止められた側を選んだ。その差を「ボタンのかけ違い」と呼んだのは、大谷本人だった。かけ直すための冬は、期限の12月1日まで、あと1か月ほどしかない。</p>
+    </article>
+
+    <aside>
+      <div class="aside-block">
+        <h2 class="aside-title">この号のサマリー</h2>
+        <p class="aside-lede">ドジャースを止めたチームの戴冠と、それでも変わらなかった予想。</p>
+
+        <div class="summary-lane-label">ワールドシリーズ</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://local12.com/news/nation-world/brewers-beat-the-rays-4-1-in-game-5-to-win-their-first-world-series-title">ブルワーズ、第5戦を4-1で 球団初の世界一</a>
+          <p class="summary-text">ミジオロウスキーが5回2/3を無失点。ポストシーズンは11勝2敗、うち7試合が逆転勝ち。</p>
+          <div class="summary-source">AP(local12)・2026年10月28日</div>
+        </div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://www.nikkei.com/article/DGXZQOKC3106R0R31C26A0000000/">優勝パレードに75万人以上</a>
+          <p class="summary-text">市は公立学校を臨時休校に。人数は警察当局の推定。</p>
+          <div class="summary-source">日本経済新聞・2026年10月31日</div>
+        </div>
+
+        <div class="summary-lane-label">敗退の夜(10月15日)</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://news.yahoo.co.jp/articles/6b748ee1fc104fdc4c64510a761281ead8a7fef0">「ボタンのかけ違い」</a>
+          <p class="summary-text">ブルワーズとの差を一つには絞らなかった。相手は走攻守のバランスがいい、と。</p>
+          <div class="summary-source">スポーツ報知(Yahoo!ニュース)・2026年10月16日</div>
+        </div>
+
+        <div class="summary-lane-label">来季の予想</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://www.chunichi.co.jp/article/1333044">2027年の優勝オッズ、5社とも1位はドジャース</a>
+          <p class="summary-text">平均3.99倍で8年連続の1番人気。王者ブルワーズは6.7倍で2番手。</p>
+          <div class="summary-source">中日スポーツ・2026年10月31日</div>
+        </div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://www.espn.com/mlb/story/_/id/50298871/free-agency-tarik-skubal-dodgers-mets-contract">スクバルがFAに</a>
+          <p class="summary-text">トレード期限でドジャースへ移った左腕が市場へ。労使協定の期限前の契約が見込まれる。</p>
+          <div class="summary-source">ESPN・2026年10月</div>
+        </div>
+
+        <div class="summary-lane-label">選手間投票</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://dodgerblue.com/2026-players-choice-awards-shohei-ohtani-loses-to-pete-crow-armstrong/2026/10/28/">年間最優秀選手はクロウアームストロング</a>
+          <p class="summary-text">大谷は2部門で最終候補に残ったが、どちらも受賞を逃した。</p>
+          <div class="summary-source">Dodger Blue・2026年10月28日</div>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <div class="notes-label">取材ノート</div>
+        <ol>
+          <li><a href="https://local12.com/news/nation-world/brewers-beat-the-rays-4-1-in-game-5-to-win-their-first-world-series-title">Brewers beat the Rays 4-1 in Game 5 to win their first World Series title — AP</a></li>
+          <li><a href="https://www.mysuncoast.com/2026/10/29/rays-season-ends-with-game-4-loss-brewers-world-series/?outputType=amp">Rays' season ends with Game 5 loss to Brewers in World Series — ABC7 Sarasota</a></li>
+          <li><a href="https://www.nikkei.com/article/DGXZQOKC3106R0R31C26A0000000/">ブルワーズが優勝パレード ワールドシリーズ初制覇 — 日本経済新聞</a></li>
+          <li><a href="https://news.yahoo.co.jp/articles/6b748ee1fc104fdc4c64510a761281ead8a7fef0">大谷翔平「これ一つということはない」 ブルワーズにあってドジャースになかったもの — スポーツ報知</a></li>
+          <li><a href="https://news.yahoo.co.jp/articles/9f39beb1089b5941efb61cb23f5f06bb86cfec7e">ブルワーズ、史上初「スイープ返し」完遂 — スポーツ報知</a></li>
+          <li><a href="https://www.chunichi.co.jp/article/1333044">大谷翔平のドジャース、負けてもやっぱり… 2027年WS優勝オッズこぞって1位 — 中日スポーツ</a></li>
+          <li><a href="https://www.espn.com/mlb/story/_/id/50298871/free-agency-tarik-skubal-dodgers-mets-contract">What's next for Tarik Skubal, MLB's top free agent — ESPN</a></li>
+          <li><a href="https://dodgerblue.com/2026-players-choice-awards-shohei-ohtani-loses-to-pete-crow-armstrong/2026/10/28/">Shohei Ohtani Loses To Pete Crow-Armstrong In Multiple Players Choice Awards Categories — Dodger Blue</a></li>
+          <li><a href="https://chicago.suntimes.com/cubs/2026/10/28/cubs-pete-crow-armstrong-player-of-the-year-players-choice-awards-nl-mvp">Cubs' Pete Crow-Armstrong voted Player of the Year in Players Choice Awards — Chicago Sun-Times</a></li>
+          <li><a href="https://www.daily.co.jp/mlb/2026/11/03/0020996183.shtml">大谷翔平、MVP記者投票6年連続トップ3入り 【各賞最終候補一覧】 — デイリースポーツ</a></li>
+        </ol>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="footer-module">
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">01 — Daily Results</div>
+        <h2 class="fm-title">今週の試合結果</h2>
+      </div>
+      <div class="game-strip">
+        <div class="game-card">
+          <div class="gc-date">10/26–11/1</div>
+          <div class="gc-opp util">ドジャース</div>
+          <div class="gc-score pending">試合なし</div>
+          <div class="gc-status rest util">オフシーズン</div>
+          <div class="gc-note util">10月15日のNLCS第4戦でシーズン終了</div>
+        </div>
+        <div class="game-card">
+          <div class="gc-date">10/26</div>
+          <div class="gc-opp util">ブルワーズ vs レイズ</div>
+          <div class="gc-score pending">10–1</div>
+          <div class="gc-status rest util">ワールドシリーズ第3戦</div>
+          <div class="gc-note util">ブルワーズが5回に8点</div>
+        </div>
+        <div class="game-card">
+          <div class="gc-date">10/27</div>
+          <div class="gc-opp util">ブルワーズ vs レイズ</div>
+          <div class="gc-score pending">3–4</div>
+          <div class="gc-status rest util">ワールドシリーズ第4戦</div>
+          <div class="gc-note util">レイズが延長12回サヨナラ勝ち</div>
+        </div>
+        <div class="game-card">
+          <div class="gc-date">10/28</div>
+          <div class="gc-opp util">ブルワーズ vs レイズ</div>
+          <div class="gc-score pending">4–1</div>
+          <div class="gc-status rest util">ワールドシリーズ第5戦</div>
+          <div class="gc-note util">ブルワーズが4勝1敗で球団初の世界一。MVPはコントレラス</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">02 — This Week</div>
+        <h2 class="fm-title">今週のスタッツ</h2>
+      </div>
+      <div class="week-stat-grid">
+        <div class="week-card is-muted">
+          <div class="wc-label util">打者</div>
+          <div class="wc-hero">
+            <span class="wc-hero-num">試合なし</span>
+          </div>
+          <p class="wc-empty-note util">ドジャースのシーズンは10月15日に終了。医師の指示で休養中。</p>
+        </div>
+        <div class="week-card is-muted">
+          <div class="wc-label util">投手</div>
+          <div class="wc-hero">
+            <span class="wc-hero-num">登板なし</span>
+          </div>
+          <p class="wc-empty-note util">今季の投手登板は7月3日が最後。球団は2027年の登板を見込んでいる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">03 — Season Totals</div>
+        <h2 class="fm-title">2026年シーズン最終成績</h2>
+      </div>
+      <div class="season-table-wrap">
+        <div class="season-col">
+          <div class="sc-label util">打撃成績</div>
+          <table class="season-table util">
+            <tr><td class="st-label">打率</td><td class="st-val">.275</td></tr>
+            <tr><td class="st-label">出塁率</td><td class="st-val">.377</td></tr>
+            <tr><td class="st-label">長打率</td><td class="st-val">.512</td></tr>
+            <tr><td class="st-label">OPS</td><td class="st-val">.889</td></tr>
+            <tr><td class="st-label">本塁打</td><td class="st-val">30</td></tr>
+            <tr><td class="st-label">打点</td><td class="st-val">81</td></tr>
+            <tr><td class="st-label">二塁打</td><td class="st-val">26</td></tr>
+            <tr><td class="st-label">出場試合</td><td class="st-val">139</td></tr>
+          </table>
+        </div>
+        <div class="season-col">
+          <div class="sc-label util">投球成績</div>
+          <table class="season-table util">
+            <tr><td class="st-label">防御率</td><td class="st-val">1.79</td></tr>
+            <tr><td class="st-label">勝敗</td><td class="st-val">8–2</td></tr>
+            <tr><td class="st-label">先発数</td><td class="st-val">14</td></tr>
+            <tr><td class="st-label">投球回</td><td class="st-val">85.2</td></tr>
+            <tr><td class="st-label">奪三振</td><td class="st-val">95</td></tr>
+            <tr><td class="st-label">与四球</td><td class="st-val">26</td></tr>
+            <tr><td class="st-label">WHIP</td><td class="st-val">0.95</td></tr>
+            <tr><td class="st-label">K/9</td><td class="st-val">9.98</td></tr>
+            <tr><td class="st-label">最終登板</td><td class="st-val">7/3</td></tr>
+          </table>
+        </div>
+        <div class="season-footnote util">レギュラーシーズン最終値。出場試合は前号まで135としていたが、FanGraphsと最終候補発表時の報道(マイナビニュース 11/2)にあわせて139に改めた。ポストシーズンは8試合で26打数5安打(.192)・1本塁打・3打点・10三振(Yahoo Sports 10/18)、登板なし。数字の意味が分からない項目は<a href="/glossary.html" style="text-decoration:underline;text-decoration-color:var(--border);">用語ガイド</a>へ。</div>
+      </div>
+    </div>
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">04 — Behind the Numbers</div>
+        <h2 class="fm-title">今週の総括コラム</h2>
+      </div>
+      <div class="column-block">
+        <span class="cb-label util">編集部コラム · 数字の裏側</span>
+        <h3>選手たちの票は、足し算をどう見たか</h3>
+        <p class="util">ワールドシリーズ第5戦と同じ10月28日、選手会がPlayers Choice Awardsの受賞者を発表した。選手どうしの投票で決まる年間最優秀選手とナ・リーグ最優秀選手は、どちらもカブスのピート・クロウアームストロングだった。大谷は2部門とも最終候補に残っていた(Chicago Sun-Times、Dodger Blue)。</p>
+        <p class="util">Dodger Blueは、両者のWARを並べている。大谷は打撃<span class="stat-chip">3.7</span>と投球<span class="stat-chip">2.9</span>で、合わせて<span class="stat-chip">6.6</span>。クロウアームストロングはメジャー最高の<span class="stat-chip">10.6</span>で、45本塁打・41盗塁だった。二刀流の価値は足し算で表されるが、投球の側は7月3日で止まっている。打撃だけでも、足し算の合計でも、今年は届かなかった。(WARは算出元によって値が異なる。成績ページの数字とは出典が違う。)</p>
+        <p class="util">同じ記事によれば、大谷は2021年から毎年、この賞の最終候補に入っている。受賞したのは、最初の2021年だけだ。週が明けた11月2日、記者投票によるMVPの最終候補3人が発表され、大谷はそこにも残った。デイリースポーツによれば、MVP投票で<span class="stat-chip">6</span>年連続のトップ3は、テッド・ウィリアムズに次いで史上2人目になる。結果の発表は11月12日(米国時間)。選手の票と記者の票が同じ答えを出すかどうかは、次号以降で見ていく。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="util">
+    <span>本文は各記事の事実関係に基づく独自のノンフィクション構成。引用符付きの語句のみ原文からの直接引用。SNS上の個別投稿の一般化はしていません。</span>
+    <a href="/archive.html">← バックナンバー</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
