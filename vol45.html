@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Ohtani — 会話は、途中で止まった</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --navy: #0f172a;
+  --accent: #1e3a8a;
+  --accent-light: #3b5bc7;
+  --bg: #ffffff;
+  --bg-off: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #94a3b8;
+  --border: #e2e8f0;
+  --shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.22);
+  --red: #b3392c;
+  --red-light: #d3543f;
+  --red-wash: #fdf1ef;
+  --bg-data: #eef1f8;
+  --win: #1e6b4f;
+  --win-wash: #eaf6f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy: #e6e9f0;
+    --accent: #7b9aff;
+    --accent-light: #a9bdff;
+    --bg: #0b1120;
+    --bg-off: #131b2e;
+    --text: #e6e9f0;
+    --text-muted: #a3adc2;
+    --text-faint: #6b7488;
+    --border: #253046;
+    --shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5);
+    --red: #ff8066;
+    --red-light: #ff9c85;
+    --red-wash: #2a1712;
+    --bg-data: #101a30;
+    --win: #55c793;
+    --win-wash: #0f2419;
+  }
+}
+
+:root[data-theme="dark"] {
+  --navy: #e6e9f0;
+  --accent: #7b9aff;
+  --accent-light: #a9bdff;
+  --bg: #0b1120;
+  --bg-off: #131b2e;
+  --text: #e6e9f0;
+  --text-muted: #a3adc2;
+  --text-faint: #6b7488;
+  --border: #253046;
+  --shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5);
+  --red: #ff8066;
+  --red-light: #ff9c85;
+  --red-wash: #2a1712;
+  --bg-data: #101a30;
+  --win: #55c793;
+  --win-wash: #0f2419;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.serif-en { font-family: "Playfair Display", "Noto Serif JP", serif; }
+.util {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px 120px; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.nav-brand {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--navy);
+}
+.nav-links { display: flex; gap: 28px; }
+.nav-link {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-link:hover { color: var(--accent); }
+
+.masthead { max-width: 760px; margin: 0 0 40px; }
+.kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.headline {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.4;
+  color: var(--navy);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.dek {
+  font-size: 17px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin: 0 0 18px;
+}
+.masthead-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  letter-spacing: 0.03em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 56px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+article { font-size: 17px; }
+article p { margin: 0 0 28px; }
+.lede { font-size: 19px; }
+.lede::first-letter {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--accent);
+  float: left;
+  line-height: 0.85;
+  padding: 0.05em 0.08em 0 0;
+}
+.pull {
+  margin: 40px 0;
+  padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--accent);
+  font-family: "Noto Serif JP", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--navy);
+}
+.divider { width: 36px; height: 2px; background: var(--accent); margin: 44px 0; }
+.stat-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.stat-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+aside { position: sticky; top: 32px; }
+.aside-block {
+  background: var(--bg-off);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 24px 24px 6px;
+  margin-bottom: 24px;
+}
+.aside-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+.aside-lede {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  margin: 0 0 18px;
+}
+.summary-lane-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 20px 0 12px;
+}
+.summary-lane-label:first-of-type { margin-top: 0; }
+.summary-item { position: relative; padding: 14px 0; border-top: 1px solid var(--border); }
+.aside-block .summary-item:first-of-type { border-top: none; padding-top: 0; }
+.summary-headline {
+  display: block;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--navy);
+  text-decoration: none;
+  margin-bottom: 5px;
+}
+.summary-headline::after { content: ""; position: absolute; inset: 0; }
+.summary-headline:hover { color: var(--accent); }
+.summary-text {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 5px;
+}
+.summary-source {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.notes-block {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 22px 20px;
+}
+.notes-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+.notes-block ol {
+  margin: 0;
+  padding-left: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+.notes-block li { margin-bottom: 8px; }
+.notes-block a { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.notes-block a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+.footer-module {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.fm-section-head { margin: 0 0 22px; }
+.fm-kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 8px;
+}
+.fm-title { font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 21px; color: var(--navy); margin: 0; }
+.fm-block { margin-bottom: 56px; }
+.fm-block:last-child { margin-bottom: 0; }
+
+.game-strip { display: flex; flex-wrap: wrap; gap: 12px; }
+.game-card { background: var(--bg-data); border: 1px solid var(--border); border-radius: 10px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; flex: 1 1 160px; max-width: 200px; }
+.game-card .gc-date { font-family: "Playfair Display", serif; font-weight: 700; font-size: 17px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.game-card .gc-opp { font-size: 12px; color: var(--text-muted); min-height: 32px; }
+.game-card .gc-score { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 5px; }
+.gc-score.win { color: var(--win); background: var(--win-wash); }
+.gc-score.loss { color: var(--red); background: var(--red-wash); }
+.gc-score.pending { color: var(--text-faint); background: var(--bg-off); }
+.game-card .gc-status { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+.gc-status.played { color: var(--accent); }
+.gc-status.rest { color: var(--text-faint); }
+.gc-status.il { color: var(--red); }
+.game-card .gc-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+
+.week-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 700px) { .week-stat-grid { grid-template-columns: 1fr; } }
+.week-card { background: var(--red-wash); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 10px; padding: 22px 24px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; }
+.week-card.is-muted { background: var(--bg-off); border-left-color: var(--border); }
+.week-card .wc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--red); margin-bottom: 4px; }
+.week-card.is-muted .wc-label { color: var(--text-faint); }
+.week-card .wc-hero { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 14px; }
+.week-card .wc-hero-num { font-family: "Playfair Display", serif; font-weight: 800; font-size: 40px; color: var(--red); line-height: 1; }
+.week-card.is-muted .wc-hero-num { color: var(--text-faint); font-size: 22px; }
+.week-card .wc-hero-cap { font-size: 12.5px; color: var(--text-muted); }
+.week-card .wc-line { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+.week-card .wc-item { display: flex; align-items: baseline; gap: 5px; }
+.week-card .wc-item .n { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; color: var(--navy); }
+.week-card .wc-item .l { font-size: 11px; color: var(--text-faint); }
+.week-card .wc-empty-note { font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-top: 4px; }
+
+.season-table-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+@media (max-width: 700px) { .season-table-wrap { grid-template-columns: 1fr; } }
+.season-col { padding: 22px 24px; }
+.season-col + .season-col { border-left: 1px solid var(--border); }
+@media (max-width: 700px) { .season-col + .season-col { border-left: none; border-top: 1px solid var(--border); } }
+.season-col .sc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+.season-table { width: 100%; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; }
+.season-table tr { border-top: 1px solid var(--border); }
+.season-table tr:first-child { border-top: none; }
+.season-table td { padding: 8px 0; font-size: 13.5px; }
+.season-table td.st-label { color: var(--text-muted); }
+.season-table td.st-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy); }
+.season-footnote { grid-column: 1 / -1; padding: 14px 24px; border-top: 1px solid var(--border); background: var(--bg-off); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 12px; color: var(--text-faint); line-height: 1.7; }
+@media (max-width: 700px) { .season-footnote { grid-column: auto; } }
+
+.column-block { background: var(--bg-off); border: 1px solid var(--border); border-left: 3px solid var(--navy); border-radius: 10px; padding: 28px 28px 26px; }
+.column-block .cb-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--navy);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; margin-bottom: 16px;
+}
+.column-block h3 { font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 19px; color: var(--navy); margin: 0 0 14px; line-height: 1.6; }
+.column-block p { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 14.5px; color: var(--text); line-height: 1.85; margin: 0 0 14px; }
+.column-block p:last-child { margin-bottom: 0; }
+.column-block .cb-quote { color: var(--text-muted); }
+.column-block .cb-quote b { color: var(--navy); }
+.stat-chip {
+  display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 7px; margin: 0 1px;
+  font-size: 13.5px; font-weight: 700; color: var(--accent);
+}
+
+footer {
+  margin-top: 64px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  color: var(--text-faint);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+footer a { color: var(--text-faint); }
+footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="nav">
+    <a class="nav-brand" href="/">Weekly Ohtani</a>
+    <div class="nav-links">
+      <a class="nav-link util" href="/stats.html">成績</a>
+      <a class="nav-link util" href="/glossary.html">用語ガイド</a>
+      <a class="nav-link util" href="/archive.html">バックナンバー</a>
+    </div>
+  </div>
+
+
+  <div class="masthead">
+    <div class="kicker">VOL.45 — 2026年11月30日–12月6日</div>
+    <h1 class="headline">会話は、途中で止まった</h1>
+    <p class="dek">来季の二刀流について、大谷は球団と「いくつかのプラン」を話し合っていると言った。その1週間後の12月2日、ロックアウトが始まり、話し合いは止まった。公式サイトからは、選手の顔写真が消えた。</p>
+    <div class="masthead-meta util">11/30 ホームズと合意・12/1 労使協定が失効・12/2 ロックアウト開始、公式サイトから顔写真が消える・12/3 起用の協議は中断と報道</div>
+  </div>
+
+  <div class="layout">
+
+    <article>
+    <p class="lede">0時1分。12月2日、米東部時間で日付が変わった直後に、メジャーリーグはロックアウトに入った。2022年に結ばれた労使協定は、その2分前に期限を迎えていた。新しい合意はなかった(MLB Trade Rumors)。</p>
+
+    <p>マンフレッド・コミッショナーは前夜、ファンに宛てた書簡でロックアウトを伝えた。トレードもFA契約も止まった。USA Todayのボブ・ナイチンゲール記者によれば、サンディエゴで予定されていたウインターミーティングも中止になった。争点は、オーナー側が求めるサラリーキャップだ。選手会はそれを「ゼロサムゲーム」と呼んでいる(いずれもMLB Trade Rumors)。</p>
+
+    <p>止まったのは、取引だけではない。ロックアウトの間、40人枠の選手は球団のスタッフと業務上の連絡を取れず、施設も使えない(Full-Count)。大谷とドジャースが続けていた来季の起用についての話し合いも、ここで止まった(スポーツ報知、Dodger Blue)。</p>
+
+    <div class="divider"></div>
+
+    <p>1週間前の11月25日、大谷はオンラインで日本メディアの取材に応じた。報知によれば、約18分で14の質問に答えた。来季も投打の両方を続けると言い、理由を「それが一番自分がチームにとってもプラスになる」と話した。</p>
+
+    <p>どう投げ、どう打つかは、まだ決まっていなかった。球団との間で「いくつかのプランがありながら、会話を進めていく」段階だ、と大谷は説明した(スポーツ報知)。OCレジスターのビル・プランケット記者の記事を引いたDodger Blueによれば、やらなさすぎるのはよくないが、やりすぎるのも危うい、とも話している。</p>
+
+    <p class="pull">「いくつかのプランがありながら」</p>
+
+    <p>今季、投手としての登板は7月3日が最後だった。左ひざと右腕を痛め、投球を止めた。なぜ壊れたのかと聞かれても、大谷は原因を一つに絞らなかった。突き止めるのは非常に難しい、と答えている(Los Angeles Dodgers On SI)。前号で、敗退の夜の「これ一つということはもちろんない」を書いた。秋と冬で、彼は同じ答え方をしている。</p>
+
+    <div class="divider"></div>
+
+    <p>一番難しいのは、投手としての準備だという。開幕がいつになるか分からないまま、投げる体をつくらなければならない。開幕までが延びれば、そのぶん投球の疲れもたまる。「一番難しい判断のしどころかなとは思っています」。だからシーズンが「いつ始まってもいいような状態」をつくっておく、と大谷は言った(スポーツ報知)。</p>
+
+    <p>前回のロックアウトは、2021年12月2日に始まった。99日続き、開幕は1週間遅れた(Full-Count)。今回も、終わりの日付はまだ誰にも分からない。</p>
+
+    <p>期限の前日、ドジャースは一つだけ手を打っていた。11月30日、右腕のクレイ・ホームズと2年3400万ドルで合意し、ロックアウトの前に正式契約を結んだ(ABC7、MLB.com)。33歳のホームズは今季、メッツとカブスで投げた。来季は先発ローテーションに入る予定と伝えられている。先発が厚くなるほど、大谷が投げる量の選択肢は広がる。</p>
+
+    <p>12月3日、Dodger Blueは、ブランドン・ゴームズGMが来季の起用の話し合いには大谷も深く関わると述べたと伝えた。そして同じ記事で、その話し合いはロックアウトで中断している、と書いた。</p>
+
+    <p>同じころ、公式サイトからは大谷の顔写真が消えた。選手の肖像権は選手会が管理していて、協定が切れるとMLBも球団も選手の写真を使えなくなる。ロックアウトに入った瞬間、全選手の顔写真がシルエットに替わった(スポーツ報知、Full-Count)。MLB公式サイトは2日、お知らせを載せた。「いつもと少し違っていることにお気付きかもしれません」(報知訳)。合意までは、野球の歴史を扱う記事が増えるという。いくつかあるプランのどれを選ぶか。それを話す相手とは、いま連絡が取れない。</p>
+    </article>
+
+    <aside>
+      <div class="aside-block">
+        <h2 class="aside-title">この号のサマリー</h2>
+        <p class="aside-lede">二刀流の続け方をめぐる会話と、それを止めたロックアウト。</p>
+
+        <div class="summary-lane-label">ロックアウト</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://www.mlbtraderumors.com/2026/12/major-league-baseball-to-implement-lockout-when-cba-expires.html">労使協定が失効、12月2日からロックアウト</a>
+          <p class="summary-text">取引はすべて凍結。ウインターミーティングは中止。前回は99日間続いた。</p>
+          <div class="summary-source">MLB Trade Rumors・2026年12月1日</div>
+        </div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://news.yahoo.co.jp/articles/f06a713892a7164003294f85206ceaf4ea938d4a">公式サイトから選手の顔写真が消える</a>
+          <p class="summary-text">肖像権は選手会が管理。MLB公式サイトは掲載内容についてのお知らせを出した。</p>
+          <div class="summary-source">スポーツ報知(Yahoo!ニュース)・2026年12月3日</div>
+        </div>
+
+        <div class="summary-lane-label">来季の二刀流(11月25日の取材)</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://news.yahoo.co.jp/articles/715e89195f4b6159d306f833b476fb1b4fd1f74c">「いくつかのプラン」</a>
+          <p class="summary-text">投打の両方を続ける理由は、それがチームに一番プラスになるから。投手の準備が一番難しい、と。</p>
+          <div class="summary-source">スポーツ報知(Yahoo!ニュース)・2026年11月26日</div>
+        </div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://dodgerblue.com/shohei-ohtani-wants-to-find-balance-between-not-doing-enough-doing-too-much/2026/12/03/">起用の協議には大谷も加わる。ただし中断中</a>
+          <p class="summary-text">ゴームズGMの説明として。話し合いはロックアウト前に始まり、いまは止まっている。</p>
+          <div class="summary-source">Dodger Blue・2026年12月3日</div>
+        </div>
+
+        <div class="summary-lane-label">補強</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://www.mlb.com/dodgers/news/dodgers-sign-clay-holmes">ホームズと2年3400万ドル</a>
+          <p class="summary-text">期限前日に合意。来季は先発の予定と報じられている。</p>
+          <div class="summary-source">MLB.com・2026年12月2日</div>
+        </div>
+
+        <div class="summary-lane-label">前号からの4週間(11月2日–29日)</div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://www.mlb.com/news/shohei-ohtani-finishes-second-in-nl-mvp-voting-2026">MVPは2位。受賞は3年で途切れる</a>
+          <p class="summary-text">満票はクロウアームストロング。大谷は6年連続のトップ3。</p>
+          <div class="summary-source">MLB.com・2026年11月13日</div>
+        </div>
+
+        <div class="summary-item">
+          <a class="summary-headline" href="https://foxbaltimore.com/sports/sports-unlimited/tarik-skubal-agrees-to-record-450-million-9-year-contract-with-new-york-mets">スクバルはメッツへ</a>
+          <p class="summary-text">トレード期限でドジャースに来た左腕が、9年4億5000万ドルで合意したと報じられた。</p>
+          <div class="summary-source">AP(Fox Baltimore)・2026年11月</div>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <div class="notes-label">取材ノート</div>
+        <ol>
+          <li><a href="https://www.mlbtraderumors.com/2026/12/major-league-baseball-to-implement-lockout-when-cba-expires.html">Major League Baseball Implements Lockout — MLB Trade Rumors</a></li>
+          <li><a href="https://full-count.jp/2026/12/02/post2053330/">MLBロックアウトで何が起きる？ 施設締め出し以外にも…顔写真すら“消失”、大谷も語る難しさ — Full-Count</a></li>
+          <li><a href="https://full-count.jp/2026/12/02/post2053507/">“消えた”大谷翔平、「最新写真」に騒然 — Full-Count</a></li>
+          <li><a href="https://news.yahoo.co.jp/articles/f06a713892a7164003294f85206ceaf4ea938d4a">大谷翔平らの顔写真“消滅”のＭＬＢ公式サイトからお知らせ — スポーツ報知</a></li>
+          <li><a href="https://news.yahoo.co.jp/articles/715e89195f4b6159d306f833b476fb1b4fd1f74c">大谷翔平 来季の二刀流計画に「いくつかのプラン」 — スポーツ報知</a></li>
+          <li><a href="https://dodgerblue.com/shohei-ohtani-wants-to-find-balance-between-not-doing-enough-doing-too-much/2026/12/03/">Shohei Ohtani Wants To Find Balance Between 'Not Doing Enough' &amp; 'Doing Too Much' — Dodger Blue</a></li>
+          <li><a href="https://sports.yahoo.com/mlb/articles/dodgers-shohei-ohtani-reveals-lockout-230003198.html">Dodgers' Shohei Ohtani Reveals How Lockout Will Greatly Impact Him — Los Angeles Dodgers On SI(Yahoo Sports)</a></li>
+          <li><a href="https://abc7.com/post/sources-dodgers-rhp-clay-holmes-agree-2-year-34m-deal/20104284/">Sources: Dodgers, RHP Clay Holmes agree to 2-year, $34M deal — ABC7</a></li>
+          <li><a href="https://www.mlb.com/dodgers/news/dodgers-sign-clay-holmes">Dodgers Sign Clay Holmes — MLB.com</a></li>
+          <li><a href="https://www.mlb.com/news/shohei-ohtani-finishes-second-in-nl-mvp-voting-2026">Shohei Ohtani finishes second in NL MVP voting — MLB.com</a></li>
+          <li><a href="https://foxbaltimore.com/sports/sports-unlimited/tarik-skubal-agrees-to-record-450-million-9-year-contract-with-new-york-mets">Tarik Skubal agrees to record $450 million, 9-year contract with New York Mets — AP</a></li>
+        </ol>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="footer-module">
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">01 — Daily Results</div>
+        <h2 class="fm-title">今週の試合結果</h2>
+      </div>
+      <div class="game-strip">
+        <div class="game-card">
+          <div class="gc-date">11/30–12/6</div>
+          <div class="gc-opp util">ドジャース</div>
+          <div class="gc-score pending">試合なし</div>
+          <div class="gc-status rest util">オフシーズン</div>
+          <div class="gc-note util">10月15日のNLCS第4戦でシーズン終了</div>
+        </div>
+        <div class="game-card">
+          <div class="gc-date">11/30</div>
+          <div class="gc-opp util">クレイ・ホームズ</div>
+          <div class="gc-score pending">合意</div>
+          <div class="gc-status rest util">FA補強</div>
+          <div class="gc-note util">2年3400万ドル。ロックアウト前に正式契約</div>
+        </div>
+        <div class="game-card">
+          <div class="gc-date">12/2</div>
+          <div class="gc-opp util">MLB</div>
+          <div class="gc-score pending">ロックアウト</div>
+          <div class="gc-status rest util">労使協定が失効</div>
+          <div class="gc-note util">米東部時間0時1分に開始。取引と球団・選手間の連絡が停止</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">02 — This Week</div>
+        <h2 class="fm-title">今週のスタッツ</h2>
+      </div>
+      <div class="week-stat-grid">
+        <div class="week-card is-muted">
+          <div class="wc-label util">打者</div>
+          <div class="wc-hero">
+            <span class="wc-hero-num">試合なし</span>
+          </div>
+          <p class="wc-empty-note util">オフシーズン。12月2日からはロックアウトで、球団施設も使えない。</p>
+        </div>
+        <div class="week-card is-muted">
+          <div class="wc-label util">投手</div>
+          <div class="wc-hero">
+            <span class="wc-hero-num">登板なし</span>
+          </div>
+          <p class="wc-empty-note util">今季の投手登板は7月3日が最後。来季の起用は球団と協議中だったが、ロックアウトで中断。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">03 — Season Totals</div>
+        <h2 class="fm-title">2026年シーズン最終成績</h2>
+      </div>
+      <div class="season-table-wrap">
+        <div class="season-col">
+          <div class="sc-label util">打撃成績</div>
+          <table class="season-table util">
+            <tr><td class="st-label">打率</td><td class="st-val">.275</td></tr>
+            <tr><td class="st-label">出塁率</td><td class="st-val">.377</td></tr>
+            <tr><td class="st-label">長打率</td><td class="st-val">.512</td></tr>
+            <tr><td class="st-label">OPS</td><td class="st-val">.889</td></tr>
+            <tr><td class="st-label">本塁打</td><td class="st-val">30</td></tr>
+            <tr><td class="st-label">打点</td><td class="st-val">81</td></tr>
+            <tr><td class="st-label">二塁打</td><td class="st-val">26</td></tr>
+            <tr><td class="st-label">出場試合</td><td class="st-val">139</td></tr>
+          </table>
+        </div>
+        <div class="season-col">
+          <div class="sc-label util">投球成績</div>
+          <table class="season-table util">
+            <tr><td class="st-label">防御率</td><td class="st-val">1.79</td></tr>
+            <tr><td class="st-label">勝敗</td><td class="st-val">8–2</td></tr>
+            <tr><td class="st-label">先発数</td><td class="st-val">14</td></tr>
+            <tr><td class="st-label">投球回</td><td class="st-val">85.2</td></tr>
+            <tr><td class="st-label">奪三振</td><td class="st-val">95</td></tr>
+            <tr><td class="st-label">与四球</td><td class="st-val">26</td></tr>
+            <tr><td class="st-label">WHIP</td><td class="st-val">0.95</td></tr>
+            <tr><td class="st-label">K/9</td><td class="st-val">9.98</td></tr>
+            <tr><td class="st-label">最終登板</td><td class="st-val">7/3</td></tr>
+          </table>
+        </div>
+        <div class="season-footnote util">レギュラーシーズン最終値。ポストシーズンは8試合で26打数5安打(.192)・1本塁打・3打点・10三振(Yahoo Sports 10/18)、登板なし。数字の意味が分からない項目は<a href="/glossary.html" style="text-decoration:underline;text-decoration-color:var(--border);">用語ガイド</a>へ。</div>
+      </div>
+    </div>
+
+    <div class="fm-block">
+      <div class="fm-section-head">
+        <div class="fm-kicker util">04 — Behind the Numbers</div>
+        <h2 class="fm-title">今週の総括コラム</h2>
+      </div>
+      <div class="column-block">
+        <span class="cb-label util">編集部コラム · 数字の裏側</span>
+        <h3>記者の票も、同じ答えを出した</h3>
+        <p class="util">前号で、選手の票と記者の票が同じ答えを出すかどうかを見ていく、と書いた。答えは11月12日(米国時間)に出ていた。全米野球記者協会(BBWAA)の投票で、ナ・リーグMVPはカブスのピート・クロウアームストロングに決まった。<span class="stat-chip">30</span>人の記者全員が1位に挙げた、満票での受賞だった(MLB.com)。選手間投票の結果と同じになった。</p>
+        <p class="util">大谷は2位だった。30票すべてに名前があり、2位票が<span class="stat-chip">26</span>、3位票と4位票が2票ずつ。MLB.comによれば、3年続いたMVP受賞はここで途切れた。一方で、エライアス・スポーツ・ビューローによると、出場した<span class="stat-chip">6</span>シーズン続けてトップ3に入ったのは、大谷とテッド・ウィリアムズの2人だけになる。通算4度の受賞は、バリー・ボンズの7度に次ぐ。</p>
+        <p class="util">前号では、二刀流の価値を足し算で見た。今年は投球の側が7月3日で止まり、足し算の合計でも届かなかった。来季、その足し算の片側をどれだけ積むか。それが、本文で書いた止まった会話の中身になる。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="util">
+    <span>本文は各記事の事実関係に基づく独自のノンフィクション構成。引用符付きの語句のみ原文からの直接引用。SNS上の個別投稿の一般化はしていません。</span>
+    <a href="/archive.html">← バックナンバー</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
